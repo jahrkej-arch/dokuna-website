@@ -395,7 +395,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
 
   function zeichneB(innen) {
     innen.appendChild(el("p", {"class": "p-hinweis", text: "Tippen Sie, was die Person in eigenen Worten sagt. Kann sie sich nicht äußern, kennzeichnen Sie, wer spricht, zum Beispiel: Die Tochter berichtet: …"}));
-    var feld = el("textarea", {"class": "p-feldb", id: "p-feldb", rows: "4", maxlength: "1024", "aria-label": "Feld B: Worte der Person",
+    var feld = el("textarea", {"class": "p-feldb", id: "p-feldb", rows: "4", "aria-label": "Feld B: Worte der Person",
       placeholder: "Zum Beispiel: Ich möchte so lange wie möglich zu Hause bleiben."});
     feld.value = feldB;
     feld.addEventListener("input", function () {
@@ -405,7 +405,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     });
     innen.appendChild(feld);
     innen.appendChild(el("p", {"class": "p-datenschutz", text: "Bitte keine echten Namen eintragen. Der Text bleibt in Ihrem Browser und wird weder gespeichert noch gesendet."}));
-    innen.appendChild(ergebnisBox("So steht Feld B in der SIS"));
+    innen.appendChild(ergebnisBox("So steht Feld B in der SIS", true)); /* ohne Zeichenzähler wie in Dokuna (Jonas 07.12.2026) */
   }
   function ohneAussen(t) { t = (t || "").trim(); return /^[„"].*[“"]$/.test(t) && t.length > 1 ? t.slice(1, -1).trim() : t; }
   function fremd(k) { var t = String(k || "").trim(); return /^[„"‚»]/.test(t) || FREMD_REDEEINLEITUNG_RE.test(t); }
@@ -429,11 +429,11 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     if (!t) p.textContent = "Noch nichts getippt. Was die Person sagt, erscheint hier so, wie es in der SIS steht.";
   }
 
-  function ergebnisBox(kopf) {
+  function ergebnisBox(kopf, ohneZaehler) {
     var box = el("div", {"class": "p-ergebnis", "aria-live": "polite"});
     var knopf = el("button", {type: "button", "class": "p-kopieren", text: "Text kopieren"});
     knopf.addEventListener("click", kopieren);
-    box.appendChild(el("div", {"class": "p-ergebnis-kopf"}, [el("span", {text: "📄 " + kopf}), el("span", {"class": "p-zeichen", id: "p-zeichen"})]));
+    box.appendChild(el("div", {"class": "p-ergebnis-kopf"}, [el("span", {text: "📄 " + kopf}), ohneZaehler ? null : el("span", {"class": "p-zeichen", id: "p-zeichen"})]));
     box.appendChild(el("p", {"class": "p-text", id: "p-text"}));
     box.appendChild(el("div", {"class": "p-ergebnis-fuss"}, [knopf, el("span", {"class": "p-pruefen", text: "Die Pflegefachkraft prüft jeden Satz."})]));
     return box;
@@ -442,7 +442,8 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     var p = document.getElementById("p-text");
     p.textContent = t || "Kein Satz angehakt. Setzen Sie einen Haken, dann erscheint hier der Text.";
     p.classList.toggle("leer", !t);
-    document.getElementById("p-zeichen").textContent = zahl(t.length) + " von 1.024 Zeichen";
+    var zaehler = document.getElementById("p-zeichen");
+    if (zaehler) zaehler.textContent = zahl(t.length) + " von 1.024 Zeichen";
     p.classList.remove("neu"); void p.offsetWidth; p.classList.add("neu");
   }
 
