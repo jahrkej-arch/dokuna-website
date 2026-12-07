@@ -542,7 +542,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
      (E-Mail, WhatsApp, Text und Link kopieren), weil das Teilen-Menü des Macs für E-Mail nur
      Apple Mail kennt (Jonas 07.12.2026: „per E-Mail klappt nicht“) */
   var TEILEN_BETREFF = "Dokuna für unsere SIS?";
-  var TEILEN_TEXT = "Das könnte uns bei der SIS helfen: Dokuna schreibt aus wenigen Klicks die SIS und den Maßnahmenplan. Hier kann man es ausprobieren:";
+  var TEILEN_TEXT = "Hallo, ich habe Dokuna ausprobiert: Das Programm schreibt aus wenigen Klicks die SIS und den Maßnahmenplan. Das könnte uns viel Zeit sparen. Hier kann man es selbst testen:"; /* Text B, Jonas 07.12.2026 13:48 */
   var TEILEN_LINK = "https://dokuna.de/sis-formulierungshelfer/?quelle=pdl-empfehlung";
   var tippGeraet = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   function zeigeTeilen(umschalten) {
