@@ -184,7 +184,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
 })(window);
 
 /* Dokuna-Probe: Oberfläche. Satzdaten und Textbau siehe probe-kern.js, Daten aus dem SIS-Assistenten V2.58.
-   Keine Eingabe von Namen oder freiem Text, nichts wird gespeichert oder gesendet. */
+   Freier Text nur in Feld B. Er bleibt im Browser, nichts wird gespeichert oder gesendet (Jonas 07.12.2026). */
 (function () {
   "use strict";
   var K = window.DokunaProbeKern, D = window.DOKUNA_PROBE_DATEN, S = window.DOKUNA_PROBE_SAETZE;
@@ -209,14 +209,9 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     tf5: ["Wichtigste Bezugsperson, Wünsche der Angehörigen, Versorgung nicht stabil", "Interessen, Glaube und was der Person wichtig ist", "Rechtliche Betreuung, Beratung, Ressourcen und eigener Text"],
     tf6: ["Müllentsorgung, Post und Behördenangelegenheiten", "Wohnsituation, Zugang zur Wohnung, Haustier", "Beratung, Ressourcen und eigener Text"]
   };
-  var FELD_B = [
-    "„Ich möchte so lange wie möglich zu Hause bleiben.“",
-    "„Ich will niemandem zur Last fallen.“",
-    "„Beim Waschen brauche ich Hilfe, den Rest schaffe ich selbst.“",
-    "„Seit dem Sturz traue ich mich kaum noch aus dem Haus.“",
-    "„Das Kochen fällt mir inzwischen schwer.“"
-  ];
-  var FELD_B_HINWEIS = "Hinweis: In Feld B stehen nur die vorgegebenen Beispielsätze. Ergänzen Sie bitte, was die Person in eigenen Worten sagt. Kann sie sich nicht äußern, notieren Sie die Worte der Angehörigen und kennzeichnen Sie das.";
+  /* Feld B wie in Dokuna V2.58: eingangQuotiert(), ohneAussenAnfuehrung(), eingangFremdperspektive(), innereAnfuehrungszeichen() */
+  var FELD_B_LEER = "Feld B (Eingangsfrage) ist leer – die Sicht der Person ist das Herzstück der SIS®.";
+  var FREMD_REDEEINLEITUNG_RE = /\b(?:die Tochter|der Sohn|die Ehefrau|der Ehemann|die Ehepartnerin|der Ehepartner|die Angehörige|die Angehörigen|Angehörige|die Nachbarin|der Nachbar|die Betreuerin|der Betreuer|die Enkelin|der Enkel|die Schwiegertochter|der Schwiegersohn|die Schwester|der Bruder|die Pflegekraft|die Pflegefachkraft)\b[^:„"]{0,60}(?:übersetzt|übersetzen|berichtet|berichten|erzählt|erzählen|ergänzt|ergänzen|schildert|schildern|sagt|sagen|dolmetscht|dolmetschen)\s*:/;
   var REIHE = ["tf1", "tf2", "tf3", "tf4", "tf5", "tf6", "b"];
 
   var anrede = "Frau";
@@ -233,7 +228,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     });
     zustand[tfId] = {an: an, werte: werte};
   });
-  var feldB = [FELD_B[0]];
+  var feldB = "", feldBGetippt = false;
   var aktiv = "tf2", besucht = {}, benutzt = false;
 
   function spur(n) { try { if (window.umami && typeof window.umami.track === "function") window.umami.track(n); } catch (e) {} }
@@ -391,25 +386,39 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
   }
 
   function zeichneB(innen) {
-    innen.appendChild(el("p", {"class": "p-hinweis", text: "In Dokuna tippen Sie die Worte der Person. Die Beispiele helfen beim Einstieg, Dokuna setzt genau ein Paar Anführungszeichen um den ganzen Text."}));
-    var g = el("div", {"class": "p-chips p-chips-b", role: "group", "aria-label": "Beispielsätze für Feld B"});
-    FELD_B.forEach(function (o) {
-      var b = el("button", {type: "button", "class": "p-chip", text: o, "aria-pressed": feldB.indexOf(o) >= 0 ? "true" : "false"});
-      b.addEventListener("click", function () {
-        ersteNutzung();
-        var i = feldB.indexOf(o); if (i >= 0) feldB.splice(i, 1); else feldB.push(o);
-        b.setAttribute("aria-pressed", i < 0 ? "true" : "false");
-        textB(); kachelnB();
-      });
-      g.appendChild(b);
+    innen.appendChild(el("p", {"class": "p-hinweis", text: "Tippen Sie, was die Person in eigenen Worten sagt. Dokuna setzt genau ein Paar Anführungszeichen um den ganzen Text."}));
+    var feld = el("textarea", {"class": "p-feldb", id: "p-feldb", rows: "4", maxlength: "1024", "aria-label": "Feld B: Worte der Person",
+      placeholder: "Zum Beispiel: Ich möchte so lange wie möglich zu Hause bleiben."});
+    feld.value = feldB;
+    feld.addEventListener("input", function () {
+      ersteNutzung();
+      if (!feldBGetippt) { feldBGetippt = true; spur("Probe Feld B getippt"); }
+      feldB = feld.value; textB(); kachelnB();
     });
-    innen.appendChild(g);
+    innen.appendChild(feld);
+    innen.appendChild(el("p", {"class": "p-datenschutz", text: "Bitte keine echten Namen eintragen. Der Text bleibt in Ihrem Browser, die Seite speichert und sendet nichts."}));
     innen.appendChild(ergebnisBox("So steht Feld B in der SIS"));
   }
   function ohneAussen(t) { t = (t || "").trim(); return /^[„"].*[“"]$/.test(t) && t.length > 1 ? t.slice(1, -1).trim() : t; }
+  function fremd(k) { var t = String(k || "").trim(); return /^[„"‚»]/.test(t) || FREMD_REDEEINLEITUNG_RE.test(t); }
+  function innen2(t) {
+    var offen = false;
+    return String(t || "").replace(/[„“”»«"]/g, function (z) {
+      if (z === "\u201E" || z === "\u00BB") return "\u201A";
+      if (z === "\u201C" || z === "\u201D" || z === "\u00AB") return "\u2018";
+      offen = !offen; return offen ? "\u201A" : "\u2018";
+    });
+  }
+  function feldBText() {
+    var kern = feldB.split("\n").map(ohneAussen).filter(Boolean).join(" ").trim();
+    if (!kern) return "";
+    return fremd(kern) ? kern : "„" + innen2(kern) + "“";
+  }
   function textB() {
-    var kern = feldB.map(ohneAussen).filter(Boolean).join(" ").trim();
-    zeigeText(kern ? "„" + kern + "“" : "");
+    var t = feldBText();
+    var p = document.getElementById("p-text");
+    zeigeText(t);
+    if (!t) p.textContent = "Noch nichts getippt. Was die Person sagt, erscheint hier so, wie es in der SIS steht.";
   }
 
   function ergebnisBox(kopf) {
@@ -485,9 +494,8 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
   function kachelnB() {
     var box = document.getElementById("p-kacheln"); if (!box) return;
     box.innerHTML = "";
-    var nurBsp = feldB.length > 0;
-    if (nurBsp) box.appendChild(kachel("Prüfseite in Dokuna", [el("p", {"class": "p-gelb", text: FELD_B_HINWEIS})], "pruef"));
-    box.appendChild(kachel("Feld B braucht die eigenen Worte", [el("p", {text: "Stehen in Feld B nur Beispielsätze, erinnert Dokuna vor dem Ausdruck daran."})]));
+    if (!feldBText()) box.appendChild(kachel("Prüfseite in Dokuna", [el("p", {"class": "p-gelb", text: FELD_B_LEER})], "pruef"));
+    box.appendChild(kachel("Feld B ist die Stimme der Person", [el("p", {text: "Dokuna übernimmt Ihren Text wörtlich in die SIS. Ist Feld B leer, erinnert die Prüfseite vor dem Ausdruck daran."})]));
     planKachel(box);
   }
   function planKachel(box) {
@@ -502,7 +510,9 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
 
   /* ---------- Kopieren und Leiste ---------- */
   function kopieren() {
-    var t = document.getElementById("p-text").textContent;
+    var p = document.getElementById("p-text");
+    if (p.classList.contains("leer")) return;
+    var t = p.textContent;
     var fertig = function () { spur("Probe kopiert"); zeigeLeiste("Kopiert ✓ Die anderen Themenfelder, die Risikomatrix und den Maßnahmenplan macht Dokuna in einem Durchgang."); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fertig, function () { altKopieren(t); fertig(); });
     else { altKopieren(t); fertig(); }
