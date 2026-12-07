@@ -212,7 +212,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
   /* Feld B wie in Dokuna V2.58: eingangQuotiert(), ohneAussenAnfuehrung(), eingangFremdperspektive(), innereAnfuehrungszeichen() */
   var FELD_B_LEER = "Feld B (Eingangsfrage) ist leer – die Sicht der Person ist das Herzstück der SIS®.";
   var FREMD_REDEEINLEITUNG_RE = /\b(?:die Tochter|der Sohn|die Ehefrau|der Ehemann|die Ehepartnerin|der Ehepartner|die Angehörige|die Angehörigen|Angehörige|die Nachbarin|der Nachbar|die Betreuerin|der Betreuer|die Enkelin|der Enkel|die Schwiegertochter|der Schwiegersohn|die Schwester|der Bruder|die Pflegekraft|die Pflegefachkraft)\b[^:„"]{0,60}(?:übersetzt|übersetzen|berichtet|berichten|erzählt|erzählen|ergänzt|ergänzen|schildert|schildern|sagt|sagen|dolmetscht|dolmetschen)\s*:/;
-  var REIHE = ["tf1", "tf2", "tf3", "tf4", "tf5", "tf6", "b"];
+  var REIHE = ["b", "tf1", "tf2", "tf3", "tf4", "tf5", "tf6"]; /* Feld B zuerst wie auf dem SIS-Bogen (Jonas 07.12.2026) */
 
   var anrede = "Frau";
   var zustand = {};
@@ -229,7 +229,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     zustand[tfId] = {an: an, werte: werte};
   });
   var feldB = "", feldBGetippt = false;
-  var aktiv = "tf2", besucht = {}, benutzt = false;
+  var aktiv = "b", besucht = {}, benutzt = false;
 
   function spur(n) { try { if (window.umami && typeof window.umami.track === "function") window.umami.track(n); } catch (e) {} }
   function el(tag, attrs, kinder) {
@@ -312,9 +312,17 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     if (e.key === "ArrowLeft") { e.preventDefault(); wechsel(REIHE[(i + REIHE.length - 1) % REIHE.length], true); document.getElementById("p-tab-" + aktiv).focus(); }
   });
 
+  /* Aktiven Reiter in der Reiterleiste sichtbar machen (am Handy scrollt die Leiste waagerecht) */
+  function tabSichtbar() {
+    var t = document.getElementById("p-tab-" + aktiv);
+    if (!t || tabs.scrollWidth <= tabs.clientWidth) return;
+    tabs.scrollLeft += t.getBoundingClientRect().left - tabs.getBoundingClientRect().left - (tabs.clientWidth - t.offsetWidth) / 2;
+  }
+
   function wechsel(tfId, klick) {
     aktiv = tfId;
     REIHE.forEach(function (t) { var b = document.getElementById("p-tab-" + t); b.setAttribute("aria-selected", t === tfId ? "true" : "false"); b.tabIndex = t === tfId ? 0 : -1; });
+    tabSichtbar();
     if (klick) { ersteNutzung(); spur("Probe " + (tfId === "b" ? "Feld B" : "Themenfeld " + tfId.slice(2))); }
     besucht[tfId] = true;
     zeichne();
@@ -386,7 +394,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
   }
 
   function zeichneB(innen) {
-    innen.appendChild(el("p", {"class": "p-hinweis", text: "Tippen Sie, was die Person in eigenen Worten sagt. Dokuna setzt genau ein Paar Anführungszeichen um den ganzen Text."}));
+    innen.appendChild(el("p", {"class": "p-hinweis", text: "Tippen Sie, was die Person in eigenen Worten sagt. Kann sie sich nicht äußern, kennzeichnen Sie, wer spricht, zum Beispiel: Die Tochter berichtet: …"}));
     var feld = el("textarea", {"class": "p-feldb", id: "p-feldb", rows: "4", maxlength: "1024", "aria-label": "Feld B: Worte der Person",
       placeholder: "Zum Beispiel: Ich möchte so lange wie möglich zu Hause bleiben."});
     feld.value = feldB;
@@ -396,7 +404,7 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
       feldB = feld.value; textB(); kachelnB();
     });
     innen.appendChild(feld);
-    innen.appendChild(el("p", {"class": "p-datenschutz", text: "Bitte keine echten Namen eintragen. Der Text bleibt in Ihrem Browser, die Seite speichert und sendet nichts."}));
+    innen.appendChild(el("p", {"class": "p-datenschutz", text: "Bitte keine echten Namen eintragen. Der Text bleibt in Ihrem Browser und wird weder gespeichert noch gesendet."}));
     innen.appendChild(ergebnisBox("So steht Feld B in der SIS"));
   }
   function ohneAussen(t) { t = (t || "").trim(); return /^[„"].*[“"]$/.test(t) && t.length > 1 ? t.slice(1, -1).trim() : t; }
@@ -547,10 +555,12 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
     k.addEventListener("click", function () { spur("Probe → " + k.getAttribute("data-probe-ziel")); });
   });
 
-  /* Start: Themenfeld aus der Adresse (#themenfeld-3, #feld-b), sonst Themenfeld 2 */
+  /* Start: Themenfeld aus der Adresse (#themenfeld-3, #feld-b), sonst Feld B */
   var h = (location.hash || "").match(/^#(?:themenfeld-([1-6])|(feld-b))$/);
   if (h) aktiv = h[2] ? "b" : "tf" + h[1];
   besucht[aktiv] = true;
+  REIHE.forEach(function (t) { var b = document.getElementById("p-tab-" + t); b.setAttribute("aria-selected", t === aktiv ? "true" : "false"); b.tabIndex = t === aktiv ? 0 : -1; });
   zeichne();
+  tabSichtbar();
   window.__probe = {zustand: zustand, text: function (tfId) { return K.text(tfId, D[tfId], S[tfId], {an: zustand[tfId].an, werte: K.wirksam(D[tfId], zustand[tfId]), anrede: anrede}); }};
 })();

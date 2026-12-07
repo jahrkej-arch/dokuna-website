@@ -6,7 +6,7 @@ Autor aller Ratgeber: Jonas Jahrke, Gründer von Dokuna, aus der Praxis der ambu
 
 ## Ratgeber
 - [SIS-Formulierungshilfen (Übersicht)](https://dokuna.de/sis-formulierungshilfen/): Aufbau der SIS, Risikomatrix, häufige Fehler, Beispiele für alle sechs Themenfelder
-- [SIS-Formulierungshelfer](https://dokuna.de/sis-formulierungshelfer/): Kostenloses Online-Werkzeug. Lückentext je Themenfeld (1 bis 6) und für Feld B, daraus ein Formulierungsvorschlag in der dritten Person mit Rückfragen zu fehlenden Angaben. Läuft nur im Browser, sendet und speichert nichts, keine KI, keine Risikomatrix, keine Medikamente oder Dosierungen.
+- [SIS-Formulierungshelfer](https://dokuna.de/sis-formulierungshelfer/): Kostenlose Probe aus dem SIS-Assistenten Dokuna. Je Themenfeld (1 bis 6) sechs Sätze zum Anklicken, Feld B zum freien Tippen, daraus der Text in der dritten Person mit Vorschlägen für die Risikomatrix, weitere Gefahren und Beratungsthemen. Läuft nur im Browser, Eingaben werden weder gespeichert noch gesendet, keine KI, keine Medikamente oder Dosierungen.
 - [Ist die SIS Pflicht?](https://dokuna.de/sis-pflicht/): Wann der Pflegeprozess verbindlich ist (SGB XI), wann keine SIS nötig ist (reine Behandlungspflege nach SGB V) und was die QPR 2026 daran ändert.
 - [SIS ausfüllen: Schritt-für-Schritt-Anleitung](https://dokuna.de/sis-ausfuellen/): Vom Erstgespräch über Eingangsfrage, Themenfelder und Risikomatrix bis zum Abgleich – mit Zeitbedarf und häufigen Fragen.
 - [SIS-Frist nach Neuaufnahme](https://dokuna.de/sis-frist-neuaufnahme/): Bis wann die SIS nach Versorgungsbeginn fertig sein muss – keine Rechtsfrist, EinSTEP-Empfehlung von sieben Tagen, sofortige Dokumentation von Risiken, Fahrplan Tag 0 bis Tag 7.
