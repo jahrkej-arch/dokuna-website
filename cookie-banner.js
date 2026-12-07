@@ -61,6 +61,7 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (a.getAttribute('data-anzeige')) continue;
+      if (/^mailto:(\?|$)/i.test(a.getAttribute('href') || '')) continue; // ohne Empfänger: Weiterempfehlen, keine Anfrage
       a.setAttribute('data-anzeige', '1');
       var href = a.getAttribute('href');
       var teile = href.split('?');
@@ -82,6 +83,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"], a[href^="tel:"]') : null;
     if (!a) return;
+    // Mail ohne Empfänger (z. B. „An meine PDL schicken“ in der Dokuna-Probe) ist keine Anfrage an Dokuna
+    if (/^mailto:(\?|$)/i.test(a.getAttribute('href') || '')) return;
     var art = a.getAttribute('href').indexOf('tel:') === 0 ? 'Telefon' : 'Mail';
     if (window.__dokunaGtag && typeof gtag === 'function') {
       gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + ANFRAGE_LABEL });

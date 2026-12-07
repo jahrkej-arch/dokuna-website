@@ -538,19 +538,38 @@ window.DOKUNA_PROBE_SAETZE={"tf1":{"orient|Frau|1|[\"voll orientiert\"]":"Frau B
   }
   leiste.querySelector(".p-leiste-zu").addEventListener("click", function () { leiste.classList.remove("da"); setTimeout(function () { leiste.hidden = true; }, 250); });
 
-  /* An die PDL schicken: Teilen-Menü am Handy, sonst E-Mail oder WhatsApp mit fertigem Text */
-  var TEILEN_TEXT = "Das könnte uns bei der SIS helfen: Dokuna schreibt aus wenigen Klicks die SIS und den Maßnahmenplan. Hier kann man es ausprobieren:";
+  /* An die PDL schicken: Teilen-Menü nur an Handy und Tablet. Am Computer eigene Auswahl
+     (E-Mail, WhatsApp, Text und Link kopieren), weil das Teilen-Menü des Macs für E-Mail nur
+     Apple Mail kennt (Jonas 07.12.2026: „per E-Mail klappt nicht“) */
+  var TEILEN_BETREFF = "Dokuna für unsere SIS?";
+  var TEILEN_TEXT = "Hallo, ich habe Dokuna ausprobiert: Das Programm schreibt aus wenigen Klicks die SIS und den Maßnahmenplan. Das könnte uns viel Zeit sparen. Hier kann man es selbst testen:"; /* Text B, Jonas 07.12.2026 13:48 */
   var TEILEN_LINK = "https://dokuna.de/sis-formulierungshelfer/?quelle=pdl-empfehlung";
+  var tippGeraet = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  function zeigeTeilen(umschalten) {
+    var wahl = document.getElementById("p-teilen");
+    wahl.hidden = umschalten ? !wahl.hidden : false;
+    if (!wahl.hidden) { try { wahl.scrollIntoView({block: "center", behavior: "smooth"}); } catch (e) {} }
+  }
   Array.prototype.forEach.call(document.querySelectorAll("[data-pdl]"), function (k) {
     k.addEventListener("click", function () {
       spur("Probe → PDL");
-      if (navigator.share) { navigator.share({title: "Dokuna", text: TEILEN_TEXT, url: TEILEN_LINK}).catch(function () {}); return; }
-      var wahl = document.getElementById("p-teilen");
-      wahl.hidden = !wahl.hidden;
+      if (leiste.contains(k)) { leiste.classList.remove("da"); setTimeout(function () { leiste.hidden = true; }, 250); }
+      if (navigator.share && tippGeraet) {
+        navigator.share({title: "Dokuna", text: TEILEN_TEXT, url: TEILEN_LINK}).catch(function (e) { if (!e || e.name !== "AbortError") zeigeTeilen(false); });
+        return;
+      }
+      zeigeTeilen(!leiste.contains(k));
     });
   });
+  var kopierKnopf = document.getElementById("p-teilen-kopieren");
+  if (kopierKnopf) kopierKnopf.addEventListener("click", function () {
+    var t = TEILEN_TEXT + "\n" + TEILEN_LINK;
+    var fertig = function () { kopierKnopf.textContent = "Kopiert ✓"; setTimeout(function () { kopierKnopf.textContent = "Text und Link kopieren"; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fertig, function () { altKopieren(t); fertig(); });
+    else { altKopieren(t); fertig(); }
+  });
   var mail = document.getElementById("p-teilen-mail"), wa = document.getElementById("p-teilen-wa");
-  if (mail) mail.href = "mailto:?subject=" + encodeURIComponent("Dokuna für unsere SIS?") + "&body=" + encodeURIComponent(TEILEN_TEXT + "\n" + TEILEN_LINK);
+  if (mail) mail.href = "mailto:?subject=" + encodeURIComponent(TEILEN_BETREFF) + "&body=" + encodeURIComponent(TEILEN_TEXT + "\n" + TEILEN_LINK);
   if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(TEILEN_TEXT + " " + TEILEN_LINK);
   Array.prototype.forEach.call(document.querySelectorAll("[data-probe-ziel]"), function (k) {
     k.addEventListener("click", function () { spur("Probe → " + k.getAttribute("data-probe-ziel")); });
