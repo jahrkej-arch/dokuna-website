@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://dokuna.de/vorlagen/">
+<link rel="canonical" href="https://dokuna.de/sis-beispiel-ambulant/">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#fbfbfd;color:#1d1d1f}
@@ -29,19 +29,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-s
 #fallback img{width:100%;height:auto;display:block;border:1px solid #e8e8ed;background:#fff;margin-bottom:14px}
 .quelle{font-size:.7rem;color:#6e6e73;padding:8px 0 24px}
 .quelle a{color:#0e8477}
-@media print{@page{size:A4 landscape;margin:0}body{background:#fff}.wrap{max-width:none;padding:0}.leiste,.quelle{display:none}#blatt canvas{border:0;margin:0;width:100%;page-break-after:always}#blatt canvas:last-child{page-break-after:auto}#fallback img{border:0}}
+@media print{@page{size:A4 portrait;margin:8mm}@page quer{size:A4 landscape;margin:8mm}body{background:#fff}.wrap{max-width:none;padding:0}.leiste,h1,h2,.hin{display:none}.blatt{border:0;margin:0}.blatt.s{height:270mm;width:auto;margin:0 auto}.blatt.p{page:quer;break-before:page}.quelle{page:quer;padding:2mm 0 0;font-size:7pt}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="leiste"><button onclick="window.print()">Drucken</button><a class="zweit" href="/vorlagen/">← Zurück zu den Vorlagen</a></div>
+<div class="leiste"><button onclick="window.print()">Drucken</button><a class="zweit" href="/sis-beispiel-ambulant/#frau-muster">← Zurück zum Beispiel</a></div>
 <h1>SIS® ausgefüllt: das Beispiel Frau Muster</h1>
 <p class="hin">Frau Muster ist eine erfundene Person. Das Beispiel zeigt, wie SIS® und Maßnahmenplan zusammenpassen. Es ist keine Vorlage zum Abschreiben.</p>
 <h2>1. Die SIS®</h2>
-<img class="blatt" src="/vorlagen/beispiel/sis-frau-muster.webp" width="1800" height="2360" alt="Ausgefüllter SIS-Bogen">
+<img class="blatt s" src="/vorlagen/beispiel/sis-frau-muster.webp" width="1800" height="2360" alt="Ausgefüllter SIS-Bogen">
 <h2>2. Der Maßnahmenplan aus Dokuna</h2>
-<img class="blatt" src="/vorlagen/beispiel/plan-frau-muster.webp" width="1636" height="572" alt="Maßnahmenplan">
+<img class="blatt p" src="/vorlagen/beispiel/plan-frau-muster.webp" width="1800" height="648" alt="Maßnahmenplan">
 <p class="quelle">SIS® – Strukturierte Informationssammlung (ambulant) · Konzept: Beikirch/Roes · Nutzungsrechte: Bundesministerium für Gesundheit · Version 2.0/2017 · <a href="https://www.ein-step.de/" rel="noopener">ein-step.de</a></p>
 </div>
+<script>if(new URLSearchParams(location.search).has('drucken'))addEventListener('load',()=>setTimeout(()=>window.print(),400))</script>
 </body>
 </html>
