@@ -42,7 +42,7 @@ Autor aller Ratgeber: Jonas Jahrke, Gründer von Dokuna, aus der Praxis der ambu
 ## Produkt
 - [Startseite mit Preisen und Erklärvideo](https://dokuna.de/): 80 € je Standort und Monat, keine Einrichtungsgebühr, Dokuna-QM-Paket mit 37 Muster-Verfahrensanleitungen
 - [SIS-Software: Worauf es bei der Auswahl ankommt](https://dokuna.de/sis-software/): Kriterien für SIS-Software, wo Klientendaten liegen sollten, Checkliste und häufige Fragen.
-- [Förderung für Pflegesoftware](https://dokuna.de/foerderung-pflegesoftware/): Digitalisierungsförderung nach § 8 Abs. 8 SGB XI für ambulante Dienste: bis 40 Prozent, höchstens 12.000 Euro je Einrichtung, Anträge bis 31.12.2030, laufende Kosten ausgeschlossen, Antrag in sechs Schritten.
+- [Förderung für Pflegesoftware](https://dokuna.de/foerderung-pflegesoftware/): Digitalisierungsförderung nach § 8 Abs. 8 SGB XI für ambulante Dienste: bis 40 Prozent, höchstens 12.000 Euro je Einrichtung, Anträge bis 31.12.2030, laufende Kosten ausgeschlossen, Antrag in sechs Schritten. Ab 2027 in § 11 Absatz 3 SGB XI, dazu ein neues Förderprogramm für 2028 bis 2032.
 - [Über Dokuna](https://dokuna.de/ueber/)
 - [Neu in Dokuna](https://dokuna.de/neu-in-dokuna/): Neue Funktionen für Pflegefachkräfte, Leitung und Datenschutz
 - Im Einsatz: 6 ambulante Pflegedienste mit zusammen 16 Standorten (Prima Pflege Netzwerk mit 5 Standorten, Pflegeagentur 24 mit 5 Standorten, Bauer B+V in Castrop-Rauxel, GoldenPflege24 mit 3 Standorten in Essen und Bochum Pflegedienst Rosental in Bochum sowie ein weiterer ambulanter Pflegedienst in Brandenburg)
