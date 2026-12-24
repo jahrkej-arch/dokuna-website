@@ -34,6 +34,11 @@ header.kopf .marke{font-weight:700;color:var(--akzent)}
 .karte h2{font-size:1.05rem;margin-bottom:12px}
 .karte a.btn{display:inline-block;background:var(--akzent);color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
 .karte .mini{font-size:.76rem;color:var(--grau);margin-top:9px}
+.dokuna-tipp{background:#eef7f5;border-color:#cfe6e2}
+.dokuna-tipp img{display:block;width:100%;height:auto;aspect-ratio:1260/520;object-fit:cover;object-position:top;border:1px solid var(--linie);border-radius:8px;margin:4px 0 12px}
+.dokuna-tipp .tipp-knoepfe{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.dokuna-tipp .leise{color:var(--akzent);font-size:.9rem;padding:10px 0}
+@media print{.dokuna-tipp{display:none}}
 .zurueck{font-size:.85rem;margin-bottom:14px;display:inline-block;color:var(--akzent)}
 footer.fuss{font-size:.72rem;color:var(--grau);padding:8px 0 30px}
 footer.fuss a{color:var(--akzent)}
@@ -98,6 +103,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <a class="btn" href="/vorlagen/massnahmenplan/?drucken=1">Drucken</a>
 <p class="mini">Öffnet das Blatt und startet direkt den Druckdialog. <a href="/vorlagen/massnahmenplan/" style="color:var(--akzent)">Erst ansehen</a></p>
 </div>
+
+<!-- Hinweis auf Dokuna fuer Besucher, die nur die Vorlage suchen -->
+<aside class="karte dokuna-tipp">
+<h2>SIS nicht mehr abtippen?</h2>
+<p>Mit Dokuna erstellen Ihre Pflegefachkräfte die SIS® per Klick, am Computer, iPad oder Handy. Daraus entsteht direkt der Maßnahmenplan.</p>
+<a href="/"><img src="/bilder/app/dokuna-themenfeld-4-nur-klicks.webp" width="1260" height="1523" alt="Themenfeld 4 in Dokuna: Die Angaben zur Selbstversorgung werden angeklickt." loading="lazy" decoding="async"></a>
+<p><strong>80 € je Standort und Monat</strong>, keine Einrichtungsgebühr, ohne Installation.</p>
+<div class="tipp-knoepfe"><a class="btn" href="/#kontakt">Vorführung anfragen</a><a class="leise" href="/">Dokuna ansehen</a></div>
+</aside>
 
 <div class="karte">
 <h2>Wofür die Ausdrucke?</h2>
