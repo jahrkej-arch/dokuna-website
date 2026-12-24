@@ -34,6 +34,11 @@ header.kopf .marke{font-weight:700;color:var(--akzent)}
 .karte h2{font-size:1.05rem;margin-bottom:12px}
 .karte a.btn{display:inline-block;background:var(--akzent);color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
 .karte .mini{font-size:.76rem;color:var(--grau);margin-top:9px}
+.beispiel .bilder{display:flex;gap:14px;align-items:flex-start;margin:4px 0 14px}
+.beispiel .bilder a{display:block;border:1px solid var(--linie);border-radius:8px;overflow:hidden;background:#fff}
+.beispiel .bilder a:first-child{flex:0 0 36%}
+.beispiel .bilder a:last-child{flex:1}
+.beispiel .bilder img{display:block;width:100%;height:auto}
 .dokuna-tipp{background:#eef7f5;border-color:#cfe6e2}
 .dokuna-tipp img{display:block;width:100%;height:auto;aspect-ratio:1260/520;object-fit:cover;object-position:top;border:1px solid var(--linie);border-radius:8px;margin:4px 0 12px}
 .dokuna-tipp .tipp-knoepfe{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
@@ -102,6 +107,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 <h2>Maßnahmenplan: Blanko</h2>
 <a class="btn" href="/vorlagen/massnahmenplan/?drucken=1">Drucken</a>
 <p class="mini">Öffnet das Blatt und startet direkt den Druckdialog. <a href="/vorlagen/massnahmenplan/" style="color:var(--akzent)">Erst ansehen</a></p>
+</div>
+
+<div class="karte beispiel">
+<h2>Ausgefülltes Beispiel: SIS® mit Maßnahmenplan</h2>
+<p>So kann es fertig aussehen: Feld B, alle sechs Themenfelder, Risikomatrix und der Maßnahmenplan dazu. Frau Muster ist eine erfundene Person aus unseren YouTube-Folgen.</p>
+<div class="bilder"><a href="/vorlagen/beispiel/"><img src="/vorlagen/beispiel/sis-frau-muster.webp" width="1800" height="2360" alt="Ausgefüllter SIS-Bogen der erfundenen Frau Muster" loading="lazy" decoding="async"></a><a href="/vorlagen/beispiel/"><img src="/vorlagen/beispiel/plan-frau-muster.webp" width="1636" height="572" alt="Maßnahmenplan der erfundenen Frau Muster" loading="lazy" decoding="async"></a></div>
+<a class="btn" href="/vorlagen/beispiel/">Beispiel ansehen</a>
+<p class="mini">Nur ein Lehrbeispiel, bitte nicht abschreiben: Jede SIS® entsteht aus dem Gespräch mit der jeweiligen Person.</p>
 </div>
 
 <!-- Hinweis auf Dokuna fuer Besucher, die nur die Vorlage suchen -->
